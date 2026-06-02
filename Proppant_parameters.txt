@@ -1,0 +1,27 @@
+-- 支撑剂降阶模型输入参数
+-- 说明：该文件为可选文件；如果删除本文件，程序会在 readProppantData.m 中自动使用相同默认值。
+-- 单位约定：密度 kg/m3，粒径 m，砂浓度 kg/m3，压力 MPa。
+-- 物理含义：不做颗粒级 CFD，而是在每个“段-簇-翼”的等效主缝廊道上计算运移、沉降、桥堵、铺置和闭合导流能力。
+
+*ENABLED 1                       -- 是否启用支撑剂模块：1 启用，0 关闭
+*PROPPANTDENSITY 2650             -- 支撑剂密度
+*FLUIDDENSITY 1000                -- 压裂液密度
+*PARTICLEDIAMETER 0.00015         -- 支撑剂平均粒径
+*MAXCONCENTRATION 180             -- 默认最高砂浓度；无现场砂浓度时使用线性加砂 ramp
+*PADFRACTION 0.20                 -- 前置液比例；该比例之前砂浓度为 0
+*RAMPENDFRACTION 0.60             -- 加砂爬坡结束比例；之后保持最高砂浓度
+*BRIDGERATIO 3.0                  -- 桥堵判据：裂缝开度小于 BRIDGERATIO*粒径时认为可能桥堵
+*MAXPACKFRACTION 0.55             -- 支撑剂最大充填体积分数
+*TRANSPORTEFFICIENCY 0.35         -- 有效输运效率；控制每个时间步砂能到达的距离
+*SLURRYEFFICIENCY 0.85            -- 进入主缝廊道的砂量效率
+*BRANCHLOSSFRACTION 0.15          -- 进入天然裂缝/分支缝的等效砂量损失比例
+*CLOSURESTRESSMPA 35              -- 闭合应力，用于导流能力衰减
+*STRESSDECAYCOEFFICIENT 0.035     -- 闭合应力导流衰减系数
+*PROPPEDTHRESHOLD 0.05            -- 铺置判据：达到最大充填量的该比例即认为 propped
+*CONDUCTIVETHRESHOLD 0.02         -- 导流判据：相对导流能力大于该值即认为 conductive
+*PERFFRICTIONCOEFFMPA 0.003       -- 射孔/近井摩阻简化系数
+*BRIDGEPRESSUREPENALTYMPA 1.5     -- 桥堵造成的附加压力惩罚
+*CONDUCTIVITYPRESSURECOEFFMPA 2.0 -- 低导流能力造成的附加压力惩罚
+*CRITICALSUSPENSIONVELOCITY 0.12 -- 临界再悬浮流速；流速高于该值时，已沉降砂床可被部分带起
+*BEDEROSIONCOEFFICIENT 0.08       -- 砂床再悬浮强度系数；越大表示高速流动越容易冲刷砂床
+/
